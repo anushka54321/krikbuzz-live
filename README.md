@@ -28,7 +28,7 @@ This is a starter implementation, not a claim that production load testing has a
 ## Local setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/krikbuzz-live.git
+git clone https://github.com/anushka54321/krikbuzz-live.git
 cd krikbuzz-live
 npm install
 cp .env.example .env
