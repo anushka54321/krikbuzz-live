@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071a2b" />
+  <meta name="description" content="Krikbuzz Live — every ball, every fan, one live cricket centre." />
+  <title>Krikbuzz Live | Match Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">K</span> krikbuzz<span class="brand-live">LIVE</span></a>
+    <div class="top-actions"><span class="live-pill"><i></i> LIVE CENTRE</span><button id="auth-open" class="ghost-btn">Sign in</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div><p class="eyebrow">THE GAME. EVERY SECOND.</p><h1>Feel every <em>delivery.</em></h1><p class="subhead">Your match, your people, your moment.</p></div>
+      <div class="hero-ball">🏏</div>
+    </section>
+    <section class="score-card">
+      <div class="match-meta"><span class="live-pill"><i></i> LIVE</span><span>DEMO MATCH · 1ST INNINGS</span><span id="connection" class="connection">Connecting…</span></div>
+      <div class="teams">
+        <div class="team"><div class="flag">🇮🇳</div><div><strong>IND</strong><small>India</small></div></div>
+        <div class="score"><strong id="score">0/0</strong><span id="overs">0.0 overs</span></div>
+        <div class="team right"><div><strong>AUS</strong><small>Australia</small></div><div class="flag">🇦🇺</div></div>
+      </div>
+      <div class="score-bottom"><span>Run rate <b id="rr">0.00</b></span><span id="last-update">Waiting for first ball</span></div>
+    </section>
+    <nav class="tabs"><button class="tab active" data-tab="feed">Ball-by-ball</button><button class="tab" data-tab="predict">Predict</button><button class="tab" data-tab="fans">Fan zone</button><button class="tab" data-tab="ask">Ask AI</button></nav>
+    <section class="layout">
+      <div class="main-panel">
+        <div class="panel tab-panel active" id="panel-feed"><div class="panel-head"><div><p class="eyebrow">THE ACTION</p><h2>Commentary</h2></div><span class="muted">Newest delivery first</span></div><div id="feed" class="feed"><div class="empty">Waiting for the next delivery…</div></div></div>
+        <div class="panel tab-panel" id="panel-predict"><div class="panel-head"><div><p class="eyebrow">TRUST YOUR GUT</p><h2>Over predictor</h2></div></div><p class="muted">Predict total runs in the next over. Your pick locks when the over begins.</p><div class="bucket-grid"><button class="bucket" data-bucket="0-5"><b>0–5</b><small>Quiet over</small></button><button class="bucket" data-bucket="6-10"><b>6–10</b><small>Steady runs</small></button><button class="bucket" data-bucket="11+"><b>11+</b><small>Big over</small></button></div><button id="predict-submit" class="primary-btn" disabled>Sign in to predict</button><p id="predict-status" class="status-line">10 points for exact · 3 for adjacent bucket</p></div>
+        <div class="panel tab-panel" id="panel-fans"><div class="panel-head"><div><p class="eyebrow">THE CROWD</p><h2>Fan zone</h2></div></div><div class="chat-box"><div id="chat-list" class="chat-list"><div class="empty">Join the conversation.</div></div><form id="chat-form"><input id="chat-input" maxlength="500" placeholder="Say something about the match…" /><button class="primary-btn" type="submit">Send</button></form></div></div>
+        <div class="panel tab-panel" id="panel-ask"><div class="panel-head"><div><p class="eyebrow">MATCH INTELLIGENCE</p><h2>Ask the match</h2></div><span class="ai-tag">✦ AI POWERED</span></div><p class="muted">Ask about recorded match facts. Answers are grounded in the live scorecard.</p><form id="ask-form" class="ask-form"><input id="ask-input" maxlength="500" placeholder="Who is the top scorer?" /><button class="primary-btn" type="submit">Ask</button></form><div id="answer" class="answer">Your match analyst is ready.</div></div>
+      </div>
+      <aside class="side-panel">
+        <div class="panel leaderboard"><div class="panel-head"><div><p class="eyebrow">FAN RANKINGS</p><h2>Leaderboard</h2></div><span>🏆</span></div><div id="leaderboard"><div class="empty">Sign in and make predictions to rank here.</div></div></div>
+        <div class="panel how-panel"><p class="eyebrow">HOW TO PLAY</p><h3>Read the game. Call the over.</h3><p>Pick a runs bucket before the over starts. Exact prediction earns 10 points. An adjacent bucket earns 3.</p><button class="text-btn" data-switch="predict">Make a prediction →</button></div>
+      </aside>
+    </section>
+    <footer>KRikBUZZ LIVE <span>Built for the love of the game.</span></footer>
+  </main>
+  <div id="auth-modal" class="modal hidden"><div class="modal-card"><button id="auth-close" class="close">×</button><p class="eyebrow">WELCOME TO THE STANDS</p><h2 id="auth-title">Sign in</h2><form id="auth-form"><div id="name-wrap" class="hidden"><label>Name</label><input id="name" autocomplete="name" /></div><label>Email</label><input id="email" type="email" required autocomplete="email" /><label>Password</label><input id="password" type="password" required minlength="8" autocomplete="current-password" /><button class="primary-btn full" id="auth-submit">Sign in</button></form><p id="auth-error" class="error"></p><button id="auth-toggle" class="text-btn">New here? Create an account</button></div></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
